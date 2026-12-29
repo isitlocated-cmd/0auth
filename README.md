@@ -1,0 +1,23 @@
+# 0auth — OwnAuth
+
+**Your authenticator codes on your own server, recoverable from paper. No vendor account anywhere in the chain.**
+
+OwnAuth is a self-sovereign TOTP authenticator. The codes live in an encrypted vault on your own device (`ownauth-vault-v1`, AES-256-GCM + PBKDF2-SHA-256), back themselves up — ciphertext only — to a backup service running on your own hardware, and restore with nothing but a recovery code you wrote down on paper plus your vault password. Lose the phone, reload it, replace it: paper and your own server are the whole road back. No Google account, no Microsoft account, no vendor cloud stands between you and your own second factor.
+
+This repository is the canonical home of OwnAuth. The private working repo is elsewhere; what lands here is verified before it ships.
+
+## What's here
+
+- `source/` — the offline authenticator app (a PWA; it works with the network off and talks to nothing but the backup server you point it at). Live app: https://jasethepeople.github.io/ownauth-site/
+- `server/` — the backup service. Binds to your tailnet/loopback only, stores ciphertext only (it can never read your codes), and holds a hash of the recovery code — never the code itself. Devices pair with a single-use, 10-minute code issued on the server.
+- `SPEC.md` / `TASK.md` — the build documents of record.
+
+## State of this seed
+
+This is the verified v2 source: 35/35 test groups green, and a live rescue drill on Dec 29, 2026 proved the full circle — vault backed up to the server, phone-side vault wiped, restore with only the paper recovery code + vault password reproduced the codes exactly.
+
+## The law of the design
+
+- The recovery path must be independent of the thing it recovers.
+- Sync is not backup. The server holds a locked box; the keys never leave your hands.
+- If a step needs a company's account to work, that step is a defect.
