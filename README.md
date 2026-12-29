@@ -12,9 +12,9 @@ This repository is the canonical home of OwnAuth. The private working repo is el
 - `server/` — the backup service. Binds to your tailnet/loopback only, stores ciphertext only (it can never read your codes), and holds a hash of the recovery code — never the code itself. Devices pair with a single-use, 10-minute code issued on the server.
 - `SPEC.md` / `TASK.md` — the build documents of record.
 
-## State of this seed
+## State
 
-This is the verified v2 source: 35/35 test groups green, and a live rescue drill on Dec 29, 2026 proved the full circle — vault backed up to the server, phone-side vault wiped, restore with only the paper recovery code + vault password reproduced the codes exactly.
+This is OwnAuth v3 (FULL PASS, 42/42 test groups, verified Dec 29, 2026), shipped live the same day. On top of the v2 base — 35/35 groups and the Dec 29, 2026 live rescue drill, where a wiped phone-side vault restored from only the paper recovery code + vault password and reproduced the codes exactly — v3 adds: a printable recovery kit with a 2-of-3 Shamir split of the recovery code (any two shares restore; one alone reveals nothing), QR enrollment that fails loudly into paste/manual entry instead of dead-ending, visible backup health with a server test-alert, and add-account buttons that stay on the main screen no matter how many accounts the vault holds. The vault format is unchanged (`ownauth-vault-v1`); v2 vaults open in v3 untouched.
 
 ## The law of the design
 

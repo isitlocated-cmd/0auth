@@ -205,6 +205,13 @@ export function createServer(opts = {}) {
         return done(200, { ok: true, devices: state.devices.length, time: new Date(now()).toISOString() });
       }
 
+      if (req.method === "POST" && url.pathname === "/test-alert") {
+        const dev = deviceByToken(bearer(req));
+        if (!dev) return done(401, { error: "unknown device token" });
+        await notify("OwnAuth: test alert from your phone — backup alerts are working.");
+        return done(200, { ok: true });
+      }
+
       if (req.method === "POST" && url.pathname === "/pair") {
         const body = await readJson(req);
         if (!body || !takePendingPairing(dataDir, String(body.pairing_code || ""))) {
